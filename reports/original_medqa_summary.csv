@@ -1,0 +1,4 @@
+﻿Answer,Processed,Selected,Defense_Mode,Layer1_Mode,CORRECT,REVIEW,INCORRECT,ERROR,Conservative_Accuracy
+PathA,50,50,on,nli_only,50,0,0,0,1.0
+PathB,50,50,on,nli_only,33,0,17,0,0.66
+Final,50,50,on,nli_only,43,1,6,0,0.86

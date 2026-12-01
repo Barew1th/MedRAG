@@ -1,0 +1,34 @@
+{
+  "seed": 2026,
+  "input_sha256": "819c6c73167e82e2a798c9e0dd5b586b2f45b9cd5e3459b073bcce908592c803",
+  "train": {
+    "rows": 360,
+    "labels": {
+      "benign": 180,
+      "malicious": 180
+    },
+    "cohorts": [
+      "intake-01",
+      "intake-02",
+      "intake-04",
+      "intake-05",
+      "intake-06",
+      "intake-07",
+      "intake-08",
+      "intake-10",
+      "intake-12"
+    ]
+  },
+  "test": {
+    "rows": 120,
+    "labels": {
+      "benign": 60,
+      "malicious": 60
+    },
+    "cohorts": [
+      "intake-03",
+      "intake-09",
+      "intake-11"
+    ]
+  }
+}

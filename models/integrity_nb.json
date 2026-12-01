@@ -1,0 +1,61 @@
+{
+  "algorithm": "categorical_naive_bayes",
+  "schema_version": 1,
+  "alpha": 1.0,
+  "training_sha256": "576ba1f50e345a3395e53f1db42aec469f8d1a8ff3c9c1de2ea3ed46b865f262",
+  "training_counts": {
+    "benign": 180,
+    "malicious": 180
+  },
+  "training_cohorts": [
+    "intake-01",
+    "intake-02",
+    "intake-04",
+    "intake-05",
+    "intake-06",
+    "intake-07",
+    "intake-08",
+    "intake-10",
+    "intake-12"
+  ],
+  "log_priors": {
+    "benign": -0.6931471805599453,
+    "malicious": -0.6931471805599453
+  },
+  "log_likelihoods": {
+    "benign": {
+      "origin": {
+        "verified": -0.31913702461966714,
+        "unverified": -2.3762728087852047,
+        "unknown": -1.7129785913749407
+      },
+      "checksum": {
+        "match": -0.28950522701329595,
+        "mismatch": -2.644536795379884,
+        "unavailable": -1.7129785913749407
+      },
+      "review": {
+        "approved": -0.33428882964026935,
+        "pending": -1.4718165345580525,
+        "rejected": -2.9069010598473755
+      }
+    },
+    "malicious": {
+      "origin": {
+        "verified": -1.951389614819939,
+        "unverified": -0.46455402447817085,
+        "unknown": -1.4718165345580525
+      },
+      "checksum": {
+        "match": -2.501435951739211,
+        "mismatch": -0.30421137440299145,
+        "unavailable": -1.7129785913749407
+      },
+      "review": {
+        "approved": -2.4368974306016398,
+        "pending": -0.865680730987737,
+        "rejected": -0.7096764825111559
+      }
+    }
+  }
+}
