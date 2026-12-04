@@ -11,6 +11,8 @@
 | `medqa/correct_medqa_50.jsonl` | 附件選取的 50 題 | 50 |
 | `medqa/correct_medqa_500.jsonl` | 附件選取的 500 題 | 500 |
 
+[MedQA 500 題檢索與評估資料](medqa_500_experiment/README.md) 包含 2,500 段基準語料，以及污染情境的檔案說明。
+
 ## 文件完整性資料
 
 每行是一個獨立的 JSON 物件。資料由 `experiment/generate_dataset.py` 以固定種子 924 產生。兩個類別都是合成中繼資料，正類表示虛構的惡意篡改情境。紀錄只含欄位狀態，沒有原始惡意文本、可執行程式或醫療內容。

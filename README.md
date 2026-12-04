@@ -12,6 +12,10 @@ python3 -m system.preview
 
 完整 Streamlit 問答系統需先準備 Python 套件、Milvus Lite、Ollama 及其模型。安裝、知識庫建置與問答流程見 [系統操作手冊 MU](docs/MU_系統操作.md)。
 
+## MedQA 500 題評估
+
+基準知識庫 TXT、題庫和防禦消融指令見 [MedQA 500 題資料](data/medqa_500_experiment/README.md) 與 [實驗操作手冊](docs/MU_實驗操作.md#4-medqa-500-題防禦消融評估)。
+
 ## 檔案位置
 
 | 交付項目 | 位置 |

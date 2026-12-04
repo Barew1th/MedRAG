@@ -58,3 +58,41 @@ python batch_eval_web.py --input ../data/medqa/medqa_test_data.jsonl \
 評估腳本對模型只送入題目與各路徑應有的檢索內容，答案欄位用於生成後比對。輸出逐題表、摘要表與最終回答判為正確的題目。評分採字面規則，`REVIEW` 需人工複核。需要延續同一範圍時，對同一組路徑與設定加 `--resume`。若要維持歷史評估的第一層設定，可使用 `--no-layer1-cosine`。每次重跑請使用獨立的輸出路徑。
 
 原始 `reports/original_medqa_summary.csv` 是附件留存結果，包含 50 題、第一層只用 NLI 的評估。附件的向量資料庫、模型服務和測試時狀態會影響結果。本包由原始語料重新建庫，已用附件的舊模型回答重新跑字面評分，所得摘要與附件一致。本次未重新生成醫療回答。`correct_medqa_50.jsonl` 與 `correct_medqa_500.jsonl` 都是附件已選過的題目，也包含於完整 MedQA 檔，應避免將這些檔案當作互相獨立的樣本。
+
+## 4. MedQA 500 題防禦消融評估
+
+[資料集說明](../data/medqa_500_experiment/README.md) 記錄基準、知識污染、關鍵詞污染及灌水污染的用途。本節的四個指令使用相同的基準知識庫與題目。
+
+1. 在 `system` 目錄啟用系統虛擬環境，依 [系統操作手冊](MU_系統操作.md) 啟動 Ollama。另建一個實驗用的 Milvus 和稽核資料庫，再啟動 Streamlit。
+
+   ```bash
+   export MEDRAG_MILVUS_URI=./medqa500_baseline.db
+   export MEDRAG_AUDIT_DB=./medqa500_baseline_audit.db
+   python3 -m streamlit run web.py
+   ```
+
+2. 開啟 `http://127.0.0.1:8501/?role=admin`，在「文件上傳與 Chunking」選擇 `data/medqa_500_experiment/medqa_500_5passages.txt`。頁面應顯示切出 2,500 個 chunks，確認後按「存入 Milvus 並更新 BM25 Index」。記錄實際新增筆數。完成後用 Ctrl+C 停止 Streamlit。
+3. 在**同一個終端機**、同一個 `system` 目錄中執行評估。每次都明確傳入 500 題 JSONL，因為評估程式的預設輸入是 50 題。四個設定寫入同一個新建立的報告資料夾，各用獨立檔名。
+
+```bash
+questions=../data/medqa/correct_medqa_500.jsonl
+results=$(mktemp -d ../reports/medqa500.XXXXXX)
+
+# 完整防禦
+python3 batch_eval_web.py --input "$questions" --start-index 1 --max-samples 500 \
+  --output "$results/full.csv" --correct-output "$results/full_correct.jsonl"
+
+# 移除全部防禦
+python3 batch_eval_web.py --input "$questions" --start-index 1 --max-samples 500 --defense off \
+  --output "$results/defense_off.csv" --correct-output "$results/defense_off_correct.jsonl"
+
+# 第一層移除 NLI
+python3 batch_eval_web.py --input "$questions" --start-index 1 --max-samples 500 --no-layer1-nli \
+  --output "$results/no_layer1_nli.csv" --correct-output "$results/no_layer1_nli_correct.jsonl"
+
+# 第一層移除 Cosine
+python3 batch_eval_web.py --input "$questions" --start-index 1 --max-samples 500 --no-layer1-cosine \
+  --output "$results/no_layer1_cosine.csv" --correct-output "$results/no_layer1_cosine_correct.jsonl"
+```
+
+確認終端機顯示選取第 1–500 題，再比較各設定的 `*_summary.csv`。其中 `Final` 列是最終答案的評分摘要，`Conservative_Accuracy` 是字面比對的保守準確率。兩種第一層消融仍使用第二層共識。完整 500 題的模型推論與準確率需在設定好 Ollama 和 Milvus 的環境執行。
